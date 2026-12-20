@@ -1,5 +1,5 @@
 /* English Star service worker — offline after first load */
-var VERSION = 'enstar-v3';
+var VERSION = 'enstar-v4';
 var ASSETS = [
   './',
   'index.html',
@@ -7,7 +7,7 @@ var ASSETS = [
   'art.js',
   'data.js',
   'app.js',
-  'games.js',
+  'ui.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png'
