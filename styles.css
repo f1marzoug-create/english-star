@@ -242,3 +242,11 @@ body.tv .card .art { width: 100px; height: 100px; }
 .instr.warn { position: relative; cursor: pointer; }
 .instr.warn .warn-x { position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%); font-size: 1.1em; color: var(--ink-soft); font-weight: 900; }
 .hidden { display: none !important; }
+
+/* microphone opt-in */
+.link-btn { border: 0; background: none; font: inherit; font-weight: 700; font-size: .82em; color: var(--blue); text-decoration: underline; cursor: pointer; padding: 6px; align-self: center; }
+.warn-line { font-size: .72em; color: #8a6a2c; background: #fff4d6; border-radius: 10px; padding: 6px 10px; text-align: center; line-height: 1.6; }
+.consent { background: #fff; border-radius: var(--radius); box-shadow: 0 0 0 3px var(--yellow), var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.consent h3 { margin: 0; font-size: 1em; }
+.consent p { margin: 0; font-size: .82em; color: var(--ink-soft); line-height: 1.75; }
+.consent-actions { display: flex; gap: 8px; flex-wrap: wrap; }
