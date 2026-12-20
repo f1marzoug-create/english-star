@@ -13,7 +13,7 @@
   var KEY = 'enstar_v2';
   var S = {
     xp: 0, streak: 0, lastDay: '', lessons: {}, words: {},
-    seenIntro: false, hintAr: true, slow: true, sound: true
+    seenIntro: false, hintAr: true, slow: true, sound: true, mic: false
   };
   try {
     var raw = localStorage.getItem(KEY);
@@ -544,6 +544,21 @@
       var t2 = btn('switch' + (S.slow ? ' on' : ''), S.slow ? 'شاعل' : 'مطفي');
       t2.addEventListener('click', function () { S.slow = !S.slow; save(); t2.className = 'switch focusable' + (S.slow ? ' on' : ''); t2.textContent = S.slow ? 'شاعل' : 'مطفي'; sfxSoft(); Speak.saySeq('Hello! This is the English voice.', {}); });
       r2.appendChild(t2); p2.appendChild(r2);
+      var rm = el('div', 'row');
+      var rmLabel = el('span', '', 'الميكروفون فتمارين النطق');
+      rm.appendChild(rmLabel);
+      var tm = btn('switch' + (S.mic ? ' on' : ''), S.mic ? 'شاعل' : 'مطفي');
+      tm.addEventListener('click', function () {
+        S.mic = !S.mic; save();
+        tm.className = 'switch focusable' + (S.mic ? ' on' : '');
+        tm.textContent = S.mic ? 'شاعل' : 'مطفي';
+        sfxSoft();
+      });
+      rm.appendChild(tm);
+      p2.appendChild(rm);
+      var rmNote = el('div', 'note', 'الميكروفون مطفي بالافتراضي. إلا شعلتيه، الصوت اللي كيتسجل ممكن يمشي لسيرفر المتصفح (Google) باش يتعرف على الكلمة. التمارين كتخدم بلا ميكروفون.');
+      p2.appendChild(rmNote);
+
       var r3 = el('div', 'row');
       r3.appendChild(el('span', '', 'أصوات اللعب'));
       var t3 = btn('switch' + (S.sound ? ' on' : ''), S.sound ? 'شاعلة' : 'مطفية');
