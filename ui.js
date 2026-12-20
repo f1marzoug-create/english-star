@@ -341,23 +341,26 @@
         setTimeout(function () { Speak.saySeq(it.letter + '. ' + it.letter + '... ' + it.en, { rate: 0.7 }); }, 260);
       }
 
-      /* --- speak: repeat the word --- */
+      /* --- speak: listen and repeat. Microphone is opt-in, off by default --- */
       function exSpeak(ex, wrap, refs) {
         var it = ex.item;
         var hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        var tv = nav.isTV();
+        var micAvailable = hasSR && !tv;
+        var micOn = micAvailable && !!S.mic;
+
         var head = el('div', 'speak-card');
         head.innerHTML = '<div class="speak-art">' + (it.color ? '<span class="swatch" style="background:' + it.color + '"></span>' : art(it.art)) + '</div>' +
           '<div class="word">' + it.en + '</div>' + (S.hintAr ? '<div class="ar-hint">' + it.ar + '</div>' : '');
         wrap.appendChild(head);
 
-        var canSpeak = hasSR && !nav.isTV();
-        wrap.appendChild(instrBar(canSpeak ? 'عاود الكلمة بالصوت' : 'سمع الكلمة و كمّل', function () { speakWord(it); }));
-
-        if (canSpeak) {
+        if (micOn) {
+          wrap.appendChild(instrBar('عاود الكلمة بالصوت', function () { speakWord(it); }));
           var mic = btn('mic-btn', icon('i-mic') + '<span>دق و عاود</span>', 'دق و عاود الكلمة');
           var heard = el('div', 'heard', '');
           wrap.appendChild(mic);
           wrap.appendChild(heard);
+          wrap.appendChild(el('div', 'warn-line', 'الميكروفون شاعل: الصوت ممكن يمشي لسيرفر المتصفح باش يتعرف على الكلمة.'));
           var listening = false;
           mic.addEventListener('click', function () {
             if (listening || L.locked) return;
@@ -391,7 +394,7 @@
               done = true; listening = false; mic.classList.remove('listening');
               heard.textContent = '';
               var err = (e && e.error) || 'error';
-              react('soft', err === 'not-allowed' ? 'خاصنا إذن الميكروفون. كمّل بزر' : 'ما سمعتش مزيان. كمّل بزر');
+              react('soft', err === 'not-allowed' ? 'خاصنا إذن الميكروفون. كمّل بلا ميكروفون' : 'ما سمعتش مزيان. كمّل بلا ميكروفون');
               enableNext('كمّل');
             };
             rec.onend = function () {
@@ -400,16 +403,59 @@
             };
             try { rec.start(); } catch (e) { listening = false; mic.classList.remove('listening'); enableNext('كمّل'); }
           });
-          var skip = btn('btn-ghost', 'كمّل بلا ما نهدر');
+          var skip = btn('btn-ghost', 'كمّل بلا ميكروفون');
           skip.addEventListener('click', function () { speakWord(it); enableNext('كمّل'); });
           wrap.appendChild(skip);
-        } else {
-          var skip2 = btn('btn-primary', 'كمّل');
-          skip2.addEventListener('click', function () { enableNext('كمّل'); });
-          wrap.appendChild(skip2);
-          if (nav.isTV()) react('soft', 'فالتلفاز كنكملو بلا ميكروفون');
+          setTimeout(function () { speakWord(it); }, 260);
+          return;
+        }
+
+        /* no microphone: the exercise is listen and repeat, always finishable */
+        wrap.appendChild(instrBar(tv ? 'سمع الكلمة و كمّل' : 'سمع الكلمة و عاودها بالصوت', function () { speakWord(it); }));
+        var repeat = btn('btn-primary', 'سمع و عاود');
+        repeat.style.background = 'linear-gradient(180deg, #7bd389, #4faa5c)';
+        repeat.style.boxShadow = '0 7px 0 #3b8346, 0 12px 22px rgba(79,170,92,.3)';
+        var said = el('div', 'heard', '');
+        wrap.appendChild(repeat);
+        wrap.appendChild(said);
+        repeat.addEventListener('click', function () {
+          said.textContent = 'سمع مزيان و عاود من بعد';
+          Speak.saySeq(it.en + '. ' + it.en, { rate: 0.7 });
+          setTimeout(function () { enableNext('كمّل'); }, 900);
+        });
+        var go = btn('btn-ghost', 'كمّل');
+        go.addEventListener('click', function () { speakWord(it); enableNext('كمّل'); });
+        wrap.appendChild(go);
+        if (micAvailable) {
+          var optIn = btn('link-btn', 'شغّل الميكروفون', 'شغّل الميكروفون');
+          optIn.addEventListener('click', function () { micConsent(refs); });
+          wrap.appendChild(optIn);
+        } else if (tv) {
+          react('soft', 'فالتلفاز كنكملو بلا ميكروفون');
         }
         setTimeout(function () { speakWord(it); }, 260);
+      }
+
+      /* --- microphone consent: explicit press, explains the risk --- */
+      function micConsent(refs) {
+        var sheet = el('div', 'consent');
+        sheet.innerHTML = '<h3>تشغيل الميكروفون</h3>' +
+          '<p>إلا شغّلتي الميكروفون، التطبيق كيسمع الكلمة باش يعرف واش نطقتيها مزيان. الصوت اللي كيتسجل ممكن يمشي لسيرفر المتصفح (Google) باش يتعرف على الكلمة. إلا ما بغيتيش، كمّل بلا ميكروفون: التمرين كيتعدى عادي.</p>';
+        var acts = el('div', 'consent-actions');
+        var yes = btn('btn-primary', 'شغّل الميكروفون');
+        yes.style.fontSize = '.95em';
+        yes.style.padding = '12px 20px';
+        yes.addEventListener('click', function () {
+          S.mic = true; UI.save();
+          sheet.remove();
+          renderExercise(refs);
+        });
+        var no = btn('btn-ghost', 'لا، كمّل بلا ميكروفون');
+        no.addEventListener('click', function () { sheet.remove(); });
+        acts.appendChild(yes); acts.appendChild(no);
+        sheet.appendChild(acts);
+        refs.body.appendChild(sheet);
+        setTimeout(function () { no.focus(); }, 60);
       }
 
       /* --- finish --- */
