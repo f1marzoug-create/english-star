@@ -144,13 +144,18 @@
 
   var interacted = false;
   document.addEventListener('click', function () { interacted = true; }, { once: true });
+  var voiceBannerTimer = null;
   function voiceBanner() {
     if (document.getElementById('voice-warn')) return;
     var b = el('div', 'instr warn');
     b.id = 'voice-warn';
-    b.innerHTML = icon('i-speaker') + '<span>ما كاينش صوت إنجليزي فهاد الجهاز. إلا كنت فالتلفاز، حل التطبيق فالتليفون، ولا فعّل Google Text-to-Speech من الإعدادات.</span>';
+    b.innerHTML = icon('i-speaker') + '<span>ما كاينش صوت إنجليزي فهاد الجهاز. إلا كنت فالتلفاز، حل التطبيق فالتليفون، ولا فعّل Google Text-to-Speech من الإعدادات.</span>' + '<b class="warn-x" aria-hidden="true">×</b>';
+    b.setAttribute('role', 'status');
+    b.addEventListener('click', function () { clearTimeout(voiceBannerTimer); b.remove(); });
     var m = document.getElementById('main');
     if (m) m.insertBefore(b, m.firstChild);
+    clearTimeout(voiceBannerTimer);
+    voiceBannerTimer = setTimeout(function () { if (b.parentNode) b.remove(); }, 9000);
   }
   function clearVoiceBanner() { var b = document.getElementById('voice-warn'); if (b) b.remove(); }
   function checkVoice() {
@@ -169,7 +174,15 @@
   function btn(cls, html, label) { var b = el('button', cls + ' focusable', html); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; }
   function icon(id) { return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function art(kind) { return ART[kind] || ART.star; }
-  function toast(msg) { var t = el('div', 'toast', msg); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3600); }
+  function toast(msg) {
+    var t = el('div', 'toast', msg);
+    var warn = document.getElementById('voice-warn');
+    var top = 62;
+    if (warn) { var r = warn.getBoundingClientRect(); top = Math.max(62, Math.round(r.bottom + 8)); }
+    t.style.top = 'calc(env(safe-area-inset-top) + ' + top + 'px)';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3600);
+  }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* item illustration: picture, colour swatch or dots */
