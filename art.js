@@ -84,5 +84,14 @@
   ART.trophy = S('<path d="M40 16h40v22c0 16-9 26-20 26s-20-10-20-26z" fill="#f7c948"/><path d="M40 22H24v8c0 12 8 18 18 18M80 22h16v8c0 12-8 18-18 18" fill="none" stroke="#d9a521" stroke-width="5"/><rect x="52" y="64" width="16" height="18" rx="3" fill="#d9a521"/><rect x="36" y="82" width="48" height="14" rx="5" fill="#c9821f"/>');
   ART.gift = S('<rect x="20" y="46" width="80" height="58" rx="6" fill="#4a90d9"/><rect x="20" y="46" width="80" height="16" rx="6" fill="#7cb3e8"/><rect x="54" y="46" width="12" height="58" fill="#f7c948"/><path d="M60 46c-10-2-22-6-22-16s14-10 18 0c2 6 4 12 4 16zM60 46c10-2 22-6 22-16s-14-10-18 0c-2 6-4 12-4 16z" fill="#f7c948"/>');
 
+
+  /* ---------- mascot: "نونو" the little bird ---------- */
+  const BODY = '<ellipse cx="60" cy="72" rx="33" ry="30" fill="#6fbf73"/><ellipse cx="60" cy="82" rx="21" ry="17" fill="#dcf3d9"/><path d="M44 100l-4 8M76 100l4 8" stroke="#f2a33c" stroke-width="6" stroke-linecap="round"/><path d="M52 40c-2-8 2-12 8-14M60 38c0-8 4-11 10-12" stroke="#4faa5c" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  const BEAK = '<path d="M60 70l-8 7h16z" fill="#f2a33c"/>';
+  ART.mascot = S(BODY + '<circle cx="48" cy="64" r="10" fill="#fff"/><circle cx="72" cy="64" r="10" fill="#fff"/><circle cx="49" cy="65" r="5" fill="#2f3540"/><circle cx="71" cy="65" r="5" fill="#2f3540"/>' + BEAK + '<path d="M52 84c5 4 11 4 16 0" stroke="#2f3540" stroke-width="3" fill="none" stroke-linecap="round"/>');
+  ART.mascotHappy = S(BODY + '<path d="M40 64c4-6 12-6 16 0M64 64c4-6 12-6 16 0" stroke="#2f3540" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="76" r="5" fill="#f4a0a0" opacity=".7"/><circle cx="80" cy="76" r="5" fill="#f4a0a0" opacity=".7"/>' + BEAK + '<path d="M50 84c6 8 14 8 20 0" stroke="#2f3540" stroke-width="3.5" fill="none" stroke-linecap="round"/>');
+  ART.mascotSoft = S(BODY + '<circle cx="48" cy="64" r="9" fill="#fff"/><circle cx="72" cy="64" r="9" fill="#fff"/><circle cx="49" cy="66" r="4.5" fill="#2f3540"/><circle cx="71" cy="66" r="4.5" fill="#2f3540"/>' + BEAK + '<path d="M54 86c4 2 8 2 12 0" stroke="#2f3540" stroke-width="3" fill="none" stroke-linecap="round"/>');
+  ART.mascotParty = S('<path d="M24 52l-10-10M96 52l10-10" stroke="#f2a33c" stroke-width="6" stroke-linecap="round"/>' + BODY + '<path d="M40 64c4-6 12-6 16 0M64 64c4-6 12-6 16 0" stroke="#2f3540" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="38" cy="76" r="5" fill="#f4a0a0" opacity=".7"/><circle cx="82" cy="76" r="5" fill="#f4a0a0" opacity=".7"/>' + BEAK + '<path d="M48 84c7 10 17 10 24 0" stroke="#2f3540" stroke-width="3.5" fill="none" stroke-linecap="round"/>');
+
   window.ART = ART;
 })();
