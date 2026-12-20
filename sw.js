@@ -1,5 +1,5 @@
 /* English Star service worker — offline after first load */
-var VERSION = 'enstar-v1';
+var VERSION = 'enstar-v3';
 var ASSETS = [
   './',
   'index.html',
