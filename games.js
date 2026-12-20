@@ -31,10 +31,10 @@
 
   /* ---------------- games menu ---------------- */
   var GAMES = [
-    { id: 'listen', ar: 'سمع وختار', en: 'Listen and find', art: 'ear' },
-    { id: 'colours', ar: 'الألوان', en: 'Colour splash', art: 'ball' },
-    { id: 'count', ar: 'عدّ', en: 'Count with me', art: 'star' },
-    { id: 'letters', ar: 'الحروف', en: 'Letter hunt', art: 'book' }
+    { id: 'listen', ar: 'اسمع واختر', en: 'Listen and find', art: 'ear' },
+    { id: 'colours', ar: 'لعبة الألوان', en: 'Colour splash', art: 'ball' },
+    { id: 'count', ar: 'لعبة العدّ', en: 'Count with me', art: 'star' },
+    { id: 'letters', ar: 'لعبة الحروف', en: 'Letter hunt', art: 'book' }
   ];
   SCREENS.games = function () {
     nav.render(function (c) {
@@ -77,7 +77,7 @@
     nav.render(function (c) {
       var stage = el('div', 'game-stage');
       var instr = el('div', 'instr');
-      instr.innerHTML = icon('i-speaker') + '<span id="gi">سمع مزيان</span>';
+      instr.innerHTML = icon('i-speaker') + '<span id="gi">اسمع واختر</span>';
       instr.addEventListener('click', function () { if (instr._say) instr._say(); });
       instr.classList.add('focusable');
       instr.setAttribute('tabindex', '0');
@@ -88,7 +88,8 @@
 
       function setInstr(en, ar) {
         var s = document.getElementById('gi');
-        if (s) s.innerHTML = '<span class="en-line">' + en + '</span>' + (ar ? ' <span style="opacity:.7">— ' + ar + '</span>' : '');
+        if (!s) return;
+        s.innerHTML = (ar ? '<span class="ar-line">' + ar + '</span> ' : '') + '<span class="en-line">' + en + '</span>';
       }
 
       function nextRound() {
@@ -103,25 +104,25 @@
           var others = pool.filter(function (p) { return p.en !== correct.en && p.art !== correct.art; }).slice(0, 3);
           opts = UI.shuffle([correct].concat(others));
           promptEn = 'Find the ' + correct.en;
-          promptAr = 'لقى ' + correct.ar;
+          promptAr = 'اختر: ' + correct.ar;
         } else if (kind === 'colours') {
           var cp = UI.shuffle(colourPool().slice());
           correct = cp[0];
           opts = UI.shuffle([correct].concat(cp.filter(function (p) { return p.en !== correct.en; }).slice(0, 3)));
           promptEn = 'Find ' + correct.en;
-          promptAr = 'ختار اللون ' + correct.ar;
+          promptAr = 'اختر اللون: ' + correct.ar;
         } else if (kind === 'count') {
           var np = UI.shuffle(countPool().slice());
           correct = np[0];
           opts = UI.shuffle([correct].concat(np.filter(function (p) { return p.num !== correct.num; }).slice(0, 3)));
           promptEn = 'Find ' + correct.en;
-          promptAr = 'ختار ' + correct.ar;
+          promptAr = 'اختر: ' + correct.ar;
         } else {
           var letters = UI.shuffle(DATA.LETTERS.slice());
           correct = letters[0];
           opts = UI.shuffle([correct].concat(letters.filter(function (l) { return l.letter !== correct.letter; }).slice(0, 3)));
           promptEn = 'Find the letter ' + correct.letter;
-          promptAr = 'ختار الحرف ' + correct.letter;
+          promptAr = 'اختر الحرف: ' + correct.letter;
         }
 
         setInstr(promptEn, S.hintAr ? promptAr : '');
@@ -206,7 +207,7 @@
       }
 
       nextRound();
-    }, gameInfo.ar + ' — ' + gameInfo.en);
+    }, gameInfo.ar);
   };
 
   /* ---------------- parents: lock ---------------- */
